@@ -1,0 +1,13 @@
+name = "datetime_iso8601"
+version = "1.0.0"
+description = "Parse ISO8601 date-times! But you should probably use RFC3339 instead"
+licences = ["Apache-2.0"]
+repository = { type = "github", user = "lpil", repo = "datetime_iso8601" }
+links = [{ title = "Sponsor", href = "https://github.com/sponsors/lpil" }]
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+gleam_time = ">= 1.7.0 and < 2.0.0"
+
+[dev_dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
