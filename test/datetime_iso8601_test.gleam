@@ -333,6 +333,10 @@ pub fn parse_invalid_ordinal_day_367_test() {
   assert datetime_iso8601.parse("2024-367") == Error(Nil)
 }
 
+pub fn parse_invalid_ordinal_day_366_non_leap_year_test() {
+  assert datetime_iso8601.parse("2023-366") == Error(Nil)
+}
+
 pub fn parse_invalid_ordinal_day_000_test() {
   assert datetime_iso8601.parse("2024-000") == Error(Nil)
 }
@@ -345,6 +349,11 @@ pub fn parse_invalid_week_54_test() {
   assert datetime_iso8601.parse("2024-W54-1") == Error(Nil)
 }
 
+pub fn parse_invalid_week_53_on_52_week_year_test() {
+  // 2024 only has 52 weeks
+  assert datetime_iso8601.parse("2024-W53-1") == Error(Nil)
+}
+
 pub fn parse_invalid_weekday_0_test() {
   assert datetime_iso8601.parse("2024-W11-0") == Error(Nil)
 }
@@ -355,6 +364,18 @@ pub fn parse_invalid_weekday_8_test() {
 
 pub fn parse_invalid_hour_25_test() {
   assert datetime_iso8601.parse("2024-03-15T25:00:00") == Error(Nil)
+}
+
+pub fn parse_invalid_hour_24_nonzero_minute_test() {
+  assert datetime_iso8601.parse("2024-03-15T24:01:00") == Error(Nil)
+}
+
+pub fn parse_invalid_hour_24_nonzero_second_test() {
+  assert datetime_iso8601.parse("2024-03-15T24:00:01") == Error(Nil)
+}
+
+pub fn parse_invalid_hour_24_fractional_test() {
+  assert datetime_iso8601.parse("2024-03-15T24:00:00.1") == Error(Nil)
 }
 
 pub fn parse_invalid_minute_60_test() {

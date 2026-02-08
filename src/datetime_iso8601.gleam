@@ -361,7 +361,9 @@ fn parse_optional_time(
 fn parse_time(bytes: BitArray) -> Result(#(Time, BitArray), Nil) {
   use #(hour, bytes) <- result.try(parse_digits(from: bytes, count: 2))
   use _ <- result.try(validate_hour(hour))
-  parse_time_after_hour(bytes, hour)
+  use #(time, bytes) <- result.try(parse_time_after_hour(bytes, hour))
+  use _ <- result.try(validate_midnight(time))
+  Ok(#(time, bytes))
 }
 
 fn parse_time_after_hour(
@@ -660,6 +662,27 @@ fn validate_hour(hour: Int) -> Result(Nil, Nil) {
   case hour >= 0 && hour <= 24 {
     True -> Ok(Nil)
     False -> Error(Nil)
+  }
+}
+
+fn validate_midnight(time: Time) -> Result(Nil, Nil) {
+  case time {
+    TimeSecond(24, minute, second, nanosecond, _) ->
+      case minute == 0 && second == 0 && nanosecond == None {
+        True -> Ok(Nil)
+        False -> Error(Nil)
+      }
+    TimeMinute(24, minute, nanosecond, _) ->
+      case minute == 0 && nanosecond == None {
+        True -> Ok(Nil)
+        False -> Error(Nil)
+      }
+    TimeHour(24, nanosecond, _) ->
+      case nanosecond == None {
+        True -> Ok(Nil)
+        False -> Error(Nil)
+      }
+    _ -> Ok(Nil)
   }
 }
 
